@@ -2,6 +2,7 @@
 
 const root = document.body.dataset.previewRoot;
 const query = new URLSearchParams(location.search);
+const stages = document.querySelector("[data-preview-stage]");
 const numbers = new Intl.NumberFormat("fa-IR");
 const date = new Intl.DateTimeFormat("fa-IR", {
   timeZone: "Asia/Tehran", weekday: "long", day: "numeric", month: "long",
@@ -41,7 +42,7 @@ function quickBooking(form, catalog, filters) {
   const text = [...submit.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
   const dynamicNote = document.createElement("p");
   dynamicNote.className = "quick-note";
-  dynamicNote.textContent = "مرحلهٔ بعد، فرم هماهنگی سفر فوری را با اطلاعات نمونه ببینید.";
+  dynamicNote.textContent = "مشخصات مسیر به فرم درخواست منتقل می‌شود.";
   dynamicNote.hidden = true;
   dateControls.after(dynamicNote);
   let urgent = false;
@@ -148,29 +149,108 @@ function urgentRoute(form, catalog, filters) {
   update();
 }
 
+function fieldValue(form, name) {
+  return form.elements.namedItem(name)?.value ?? "";
+}
+
+function goTo(path, values) {
+  const parameters = new URLSearchParams(values);
+  for (const [key, value] of [...parameters]) if (!value) parameters.delete(key);
+  location.assign(root + path + "?" + parameters);
+}
+
+function selectedBooking(catalog) {
+  const code = query.get("code");
+  const mode = query.get("mode");
+  const trip = catalog.departures.find((item) => item.code === code);
+  const seats = Number(query.get("seats"));
+  if (!trip || !["seat", "private"].includes(mode) || !trip[mode]) return null;
+  if (!Number.isInteger(seats) || seats < 1 || seats > (mode === "private" ? 1 : Math.min(trip.available, 6))) return null;
+  const amount = (mode === "private" ? trip.privateRial : seats * trip.seatRial) / 10;
+  return { trip, mode, seats, amount };
+}
+
+function showStage(catalog) {
+  if (!stages) return;
+  const labels = new Map(catalog.cities.map(({ id, label }) => [id, label]));
+  const booking = selectedBooking(catalog);
+  const details = stages.querySelector("[data-stage-details]");
+  const empty = stages.querySelector("[data-stage-empty]");
+  const route = stages.querySelector("[data-stage-route]");
+  const reference = stages.querySelector("[data-stage-code]");
+  const travelLabel = (...cities) => cities.map((id) => labels.get(id)).filter(Boolean).join(" به ");
+
+  if (stages.dataset.previewStage === "payment") {
+    empty.hidden = Boolean(booking);
+    if (!booking) return;
+    const { trip, mode, seats, amount } = booking;
+    route.textContent = travelLabel(trip.from, trip.to);
+    stages.querySelector("[data-stage-service]").textContent = [
+      trip.vehicle, dayLabel(trip.day), faDigits(trip.time), mode === "private" ? "دربست" : numbers.format(seats) + " صندلی",
+    ].join(" · ");
+    stages.querySelector("[data-stage-amount]").textContent = numbers.format(amount) + " تومان";
+    reference.textContent = trip.code;
+    const back = new URLSearchParams({ from: trip.from, to: trip.to });
+    stages.querySelector(".back-link").href = root + "departures/?" + back;
+    details.hidden = false;
+    return;
+  }
+
+  const result = query.get("result");
+  const receipt = stages.querySelector("[data-confirm-trip]");
+  const title = stages.querySelector("[data-confirm-title]");
+  const messages = {
+    payment: ["واریز نمونه ثبت شد", "وضعیت رزرو نمونه در انتظار بررسی واریز است."],
+    urgent: ["درخواست فوری نمونه ثبت شد", "وضعیت درخواست نمونه در انتظار هماهنگی خودرو است."],
+    support: ["پیام نمونه ثبت شد", "وضعیت گفت‌وگوی نمونه در انتظار پاسخ پشتیبانی است."],
+    driver: ["درخواست همکاری نمونه ثبت شد", "وضعیت پروندهٔ نمونه در انتظار بررسی مدارک است."],
+  };
+  if (!Object.hasOwn(messages, result) || (result === "payment" && !booking)) {
+    empty.hidden = false;
+    return;
+  }
+  const [heading, message] = messages[result];
+  title.textContent = heading;
+  document.title = heading + " | تاکسی سفیر";
+  stages.querySelector("[data-confirm-message]").textContent = message;
+  if (result === "payment") {
+    route.textContent = travelLabel(booking.trip.from, booking.trip.to);
+    reference.textContent = booking.trip.code;
+    receipt.hidden = false;
+  } else if (result === "urgent") {
+    route.textContent = travelLabel(query.get("from"), query.get("to"), query.get("second"));
+    reference.textContent = "SAFIR-URGENT-DEMO";
+    receipt.hidden = false;
+  }
+  details.hidden = false;
+  title.focus();
+}
+
 function sampleForms() {
-  const samples = { name: "مسافر نمونه", phone: "00000000000", subject: "راهنمای سفر", text: "لطفاً درباره شرایط رزرو راهنمایی کنید.", vehicle: "سدان نمونه" };
+  const samples = { name: "مسافر نمونه", phone: document.body.dataset.previewPhone, subject: "راهنمای سفر", text: "لطفاً درباره شرایط رزرو راهنمایی کنید.", vehicle: "سدان نمونه" };
   for (const form of document.querySelectorAll("[data-preview-form]")) {
     for (const [name, value] of Object.entries(samples)) {
       const input = form.elements.namedItem(name);
       if (input && !input.value) input.value = value;
     }
-    const isReservation = form.dataset.previewForm === "reservation";
     const total = form.querySelector(".reservation-total strong");
     const amount = total ? Number(asciiDigits(total.textContent).replace(/[^0-9]/g, "")) : 0;
-    form.querySelector("select")?.addEventListener("change", (event) => {
-      if (total && Number(event.target.value)) {
-        total.textContent = numbers.format(amount * Number(event.target.value)) + " تومان";
-      }
+    if (total) form.elements.namedItem("seats")?.addEventListener("change", (event) => {
+      total.textContent = numbers.format(amount * Number(event.target.value)) + " تومان";
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const message = isReservation
-        ? "نمونهٔ نتیجهٔ رزرو · " + total.textContent + " · مهلت واریز نمونه ۲۰ دقیقه. رزرو و پرداخت در این نسخه شبیه‌سازی شده‌اند."
-        : "فرم نمونه بررسی شد. اطلاعات واردشده فقط در همین صفحه باقی می‌ماند.";
-      const status = noticeAfter(form, message);
-      status.tabIndex = -1;
-      status.focus();
+      const result = form.dataset.previewForm;
+      if (result === "reservation") {
+        goTo("reservation/payment/", { code: form.dataset.code, mode: form.dataset.mode, seats: fieldValue(form, "seats") || "1" });
+      } else if (result === "payment") {
+        goTo("confirmation/", { result, code: query.get("code"), mode: query.get("mode"), seats: query.get("seats") });
+      } else if (result === "urgent") {
+        goTo("confirmation/", { result, from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
+          second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination") });
+      } else {
+        goTo("confirmation/", { result });
+      }
     });
   }
   for (const card of document.querySelectorAll(".header-card")) {
@@ -188,8 +268,8 @@ function sampleForms() {
 }
 
 sampleForms();
-if (document.querySelector(".quick-fields, .results-header, .urgent-submit")) {
-  fetch(root + "catalog.json").then((response) => {
+if (stages || document.querySelector(".quick-fields, .results-header, .urgent-submit")) {
+  fetch(document.body.dataset.previewCatalog).then((response) => {
     if (!response.ok) throw new Error("Sample catalog not found.");
     return response.json();
   }).then((catalog) => {
@@ -209,6 +289,7 @@ if (document.querySelector(".quick-fields, .results-header, .urgent-submit")) {
     serviceResults(catalog, filters);
     const urgent = document.querySelector(".urgent-submit");
     if (urgent) urgentRoute(urgent.form, catalog, filters);
+    showStage(catalog);
     document.body.dataset.demoReady = "true";
   }).catch(() => {
     const main = document.querySelector("main");

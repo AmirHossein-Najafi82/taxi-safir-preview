@@ -64,9 +64,14 @@
   color: #ffcf42;
 }
 
+.header-contact span {
+  align-items: center;
+  gap: 7px;
+  display: inline-flex;
+}
+
 .header-contact small {
   color: #e2dfd3;
-  margin-inline-end: 3px;
   font-size: 12px;
 }
 
@@ -170,20 +175,11 @@
   position: relative;
 }
 
-.safir-coverage {
-  color: #ffdc74;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 690;
-  display: flex;
-}
-
 .safir-cover h1 {
-  margin-block: 11px 12px;
+  margin-block: 0 12px;
   font-size: clamp(34px, 3.85vw, 57px);
-  font-weight: 930;
-  line-height: 1.12;
+  font-weight: 880;
+  line-height: 1.14;
 }
 
 .safir-cover h1 em {
@@ -279,12 +275,6 @@
 .quick-heading h2 {
   font-size: clamp(23px, 2.45vw, 33px);
   font-weight: 870;
-}
-
-.quick-heading p {
-  color: var(--muted);
-  margin-block-start: 3px;
-  font-size: 13px;
 }
 
 .quick-controls {
@@ -1281,6 +1271,7 @@
   }
 
   .header-contact span {
+    gap: 1px;
     line-height: 1.32;
     display: grid;
   }
@@ -1414,6 +1405,10 @@
     animation: 1.15s linear infinite safir-loading-travel;
   }
 
+  .quick-fields, .quick-note, .booking-selection, .reservation-layout, .confirmation, .preview-step {
+    animation: .18s cubic-bezier(.19, .68, .32, 1) both safir-soft-enter;
+  }
+
   .cover-action > svg:last-child {
     transition: transform .16s ease-out;
     animation: .36s ease-out safir-arrow-ready;
@@ -1480,6 +1475,18 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes safir-soft-enter {
+  from {
+    opacity: .58;
+    transform: translateY(4px);
   }
 
   to {
