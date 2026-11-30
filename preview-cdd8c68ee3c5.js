@@ -31,7 +31,7 @@ function noticeAfter(element, text, className = "notice preview-status") {
 }
 
 function matches(trip, filters) {
-  return ["from", "to", "day", "time"].every((name) => !filters[name] || filters[name] === trip[name]);
+  return ["from", "to", "day", "time", "vehicle"].every((name) => !filters[name] || filters[name] === trip[name]);
 }
 
 function quickBooking(form, catalog, filters) {
@@ -112,8 +112,22 @@ function serviceResults(catalog, filters) {
   }
   const reset = new URLSearchParams(filters);
   for (const [key, value] of [...reset]) if (!value) reset.delete(key);
-  for (const link of document.querySelectorAll(".booking-page .back-link, .booking-selection a")) {
+  for (const link of document.querySelectorAll(".booking-page .back-link, .edit-booking-search")) {
     link.href = root + "?" + reset.toString() + "#booking";
+  }
+  const vehicle = document.querySelector("[data-vehicle-filter]");
+  vehicle.hidden = !filters.vehicle;
+  if (filters.vehicle) {
+    vehicle.querySelector("[data-active-vehicle]").textContent = filters.vehicle;
+    const queryWithoutVehicle = new URLSearchParams(reset);
+    queryWithoutVehicle.delete("vehicle");
+    vehicle.querySelector("[data-clear-vehicle]").href = root + "departures/?" + queryWithoutVehicle;
+    const tripSearch = document.querySelector(".booking-filters .trip-search");
+    const filter = document.createElement("input");
+    filter.type = "hidden";
+    filter.name = "vehicle";
+    filter.value = filters.vehicle;
+    tripSearch.append(filter);
   }
   if (!selected.some((card) => card.querySelector("a[href]"))) {
     const message = selected.length ? "ظرفیت این سرویس‌های نمونه تکمیل است." : "برای این مسیر یا ساعت، سرویس نمونه‌ای پیدا نشد.";
@@ -150,6 +164,7 @@ function urgentRoute(form, catalog, filters) {
   }
   origin.value = filters.from || (filters.to === "isfahan" ? "" : origin.value);
   setChoices(destination, cities([origin.value]), filters.to);
+  if (vehicleClass) vehicleClass.value = query.get("vehicleClass") ?? "";
   form.addEventListener("change", update);
   update();
 }
@@ -287,11 +302,13 @@ if (waitRoom || stages || document.querySelector(".quick-fields, .results-header
     const to = query.get("to");
     const day = query.get("day");
     const time = query.get("time");
+    const vehicle = query.get("vehicle");
     const filters = {
       from: cities.has(from) ? from : "",
       to: cities.has(to) && from !== to ? to : "",
       day: catalog.departures.some((trip) => trip.day === day) ? day : "",
       time: catalog.departures.some((trip) => trip.time === time) ? time : "",
+      vehicle: catalog.departures.some((trip) => trip.vehicle === vehicle) ? vehicle : "",
     };
     const quick = document.querySelector(".quick-fields");
     if (quick) quickBooking(quick, catalog, filters);

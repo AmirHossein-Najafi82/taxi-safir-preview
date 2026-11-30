@@ -422,6 +422,11 @@
   font-size: 14px;
 }
 
+.safir-airport-intro .text-link {
+  min-height: 36px;
+  font-size: 14px;
+}
+
 .safir-airport-actions {
   gap: 9px;
   display: grid;
@@ -450,6 +455,243 @@
 
 .safir-home .section-heading .text-link {
   color: #664b11;
+}
+
+.service-page {
+  gap: clamp(22px, 3.8vw, 43px);
+  display: grid;
+}
+
+.service-intro {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 21px;
+  align-items: flex-start;
+  gap: clamp(13px, 2.2vw, 23px);
+  padding: clamp(20px, 4vw, 47px);
+  display: flex;
+}
+
+.service-intro h1 {
+  font-size: clamp(28px, 4.4vw, 51px);
+  font-weight: 850;
+}
+
+.service-intro p {
+  max-width: 66ch;
+  color: var(--muted);
+  margin-block-start: 9px;
+}
+
+.service-intro-icon {
+  aspect-ratio: 1;
+  background: var(--yellow-soft);
+  color: #684a0b;
+  border-radius: 16px;
+  flex-shrink: 0;
+  place-items: center;
+  width: clamp(44px, 6.2vw, 73px);
+  display: grid;
+}
+
+.airport-intro {
+  background: linear-gradient(110deg, #fffdfa, #fff1c3);
+  border-color: #e8d598;
+}
+
+.routes-intro {
+  background: #edf4ef;
+  border-color: #dce9e0;
+}
+
+.routes-intro .service-intro-icon {
+  color: var(--green);
+  background: #d9eade;
+}
+
+.fleet-intro, .fares-intro {
+  color: #fff7de;
+  background: #24231d;
+  border-color: #24231d;
+}
+
+.fleet-intro p, .fares-intro p {
+  color: #e5dac0;
+}
+
+.fares-intro .service-intro-icon {
+  color: #332400;
+  background: var(--yellow);
+}
+
+.faq-intro {
+  background: #f7f0dd;
+}
+
+.service-section, .airport-search {
+  gap: 15px;
+  display: grid;
+}
+
+.service-section .section-heading {
+  margin-block-end: 0;
+}
+
+.airport-search-grid, .faq-page-layout {
+  gap: 15px;
+  display: grid;
+}
+
+.airport-search-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.airport-search {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 15px;
+  padding: clamp(15px, 2.4vw, 23px);
+}
+
+.airport-search h2 {
+  font-size: 21px;
+}
+
+.airport-search button {
+  justify-self: start;
+}
+
+.airport-help, .service-callout {
+  background: #fff9e8;
+  border: 1px solid #e8d9af;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(15px, 3vw, 30px);
+  display: flex;
+}
+
+.airport-help p, .service-callout p {
+  color: var(--muted);
+  margin-block: 7px 12px;
+}
+
+.airport-help > svg {
+  color: #9c7621;
+  margin-inline-end: 10px;
+}
+
+.fleet-page-photo {
+  margin: 0;
+}
+
+.fleet-options .button-row {
+  align-self: end;
+  margin-block-start: auto;
+}
+
+.fleet-options .button {
+  white-space: normal;
+  text-align: start;
+}
+
+.vehicle-filter-summary {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 13px;
+  display: flex;
+}
+
+.vehicle-filter-summary[hidden] {
+  display: none;
+}
+
+.vehicle-filter-summary span {
+  background: var(--yellow-soft);
+  border-radius: 8px;
+  padding: 6px 11px;
+}
+
+.faq-page-layout {
+  grid-template-columns: minmax(180px, .33fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.faq-contents {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 14px;
+  gap: 13px;
+  padding: 12px;
+  display: grid;
+  position: sticky;
+  top: 162px;
+}
+
+.faq-contents nav {
+  display: grid;
+}
+
+.faq-contents nav a {
+  border-radius: 8px;
+  padding: 10px;
+  display: block;
+}
+
+.faq-contents nav a:hover {
+  background: var(--yellow-soft);
+}
+
+.faq-page-groups {
+  gap: 28px;
+  display: grid;
+}
+
+.faq-page-group h2 {
+  font-size: clamp(21px, 2.15vw, 28px);
+}
+
+.faq-page-group {
+  scroll-margin-block-start: 162px;
+}
+
+.info-page {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, .34fr);
+  align-items: start;
+  gap: 15px;
+  display: grid;
+}
+
+.info-page .reader-page {
+  width: 100%;
+}
+
+.info-page-action {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 14px;
+  gap: 12px;
+  padding: clamp(15px, 2vw, 22px);
+  display: grid;
+}
+
+.info-page-action h2 {
+  font-size: 21px;
+}
+
+.info-page-action .button {
+  white-space: normal;
+  justify-self: start;
+}
+
+.info-page-about .info-page-action, .info-page-payment-and-cancellation .info-page-action {
+  background: #fff9e8;
+}
+
+.info-page-travel-safety .info-page-action, .info-page-privacy .info-page-action {
+  background: #edf4ef;
 }
 
 .home-featured-routes, .home-route-grid, .home-fleet-grid, .home-choice-grid {
@@ -1299,6 +1541,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .airport-search-grid, .faq-page-layout, .info-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-contents {
+    position: static;
+  }
+
+  .faq-contents nav {
+    flex-wrap: wrap;
+    display: flex;
+  }
+
+  .faq-contents button, .faq-contents .button {
+    justify-self: start;
+  }
+
   .safir-faq {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1309,6 +1568,22 @@
 }
 
 @media (max-width: 560px) {
+  .service-intro {
+    border-radius: 15px;
+  }
+
+  .service-intro-icon {
+    border-radius: 12px;
+  }
+
+  .service-intro-icon svg {
+    width: 25px;
+  }
+
+  .airport-help > svg {
+    display: none;
+  }
+
   .header-contacts {
     column-gap: 11px;
   }
