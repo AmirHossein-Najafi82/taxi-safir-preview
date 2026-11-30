@@ -607,14 +607,6 @@ section[id] {
   color: var(--green);
 }
 
-.receipt-code {
-  background: var(--sand);
-  border-radius: 6px;
-  margin-inline-start: 5px;
-  padding: 5px 9px;
-  font-weight: 800;
-}
-
 .results-header {
   justify-content: space-between;
   align-items: center;

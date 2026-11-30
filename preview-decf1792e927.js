@@ -3,6 +3,7 @@
 const root = document.body.dataset.previewRoot;
 const query = new URLSearchParams(location.search);
 const stages = document.querySelector("[data-preview-stage]");
+const waitRoom = document.querySelector("[data-urgent-wait]");
 const numbers = new Intl.NumberFormat("fa-IR");
 const date = new Intl.DateTimeFormat("fa-IR", {
   timeZone: "Asia/Tehran", weekday: "long", day: "numeric", month: "long",
@@ -153,10 +154,12 @@ function fieldValue(form, name) {
   return form.elements.namedItem(name)?.value ?? "";
 }
 
-function goTo(path, values) {
+function goTo(path, values, replace = false) {
   const parameters = new URLSearchParams(values);
   for (const [key, value] of [...parameters]) if (!value) parameters.delete(key);
-  location.assign(root + path + "?" + parameters);
+  const url = root + path + "?" + parameters;
+  if (replace) location.replace(url);
+  else location.assign(url);
 }
 
 function selectedBooking(catalog) {
@@ -197,11 +200,16 @@ function showStage(catalog) {
   }
 
   const result = query.get("result");
+  if (result === "urgent") {
+    goTo("urgent/wait/", {
+      started: String(Date.now()), from: query.get("from") ?? "", to: query.get("to") ?? "", second: query.get("second") ?? "",
+    }, true);
+    return;
+  }
   const receipt = stages.querySelector("[data-confirm-trip]");
   const title = stages.querySelector("[data-confirm-title]");
   const messages = {
     payment: ["واریز نمونه ثبت شد", "وضعیت رزرو نمونه در انتظار بررسی واریز است."],
-    urgent: ["درخواست فوری نمونه ثبت شد", "وضعیت درخواست نمونه در انتظار هماهنگی خودرو است."],
     support: ["پیام نمونه ثبت شد", "وضعیت گفت‌وگوی نمونه در انتظار پاسخ پشتیبانی است."],
     driver: ["درخواست همکاری نمونه ثبت شد", "وضعیت پروندهٔ نمونه در انتظار بررسی مدارک است."],
   };
@@ -216,10 +224,6 @@ function showStage(catalog) {
   if (result === "payment") {
     route.textContent = travelLabel(booking.trip.from, booking.trip.to);
     reference.textContent = booking.trip.code;
-    receipt.hidden = false;
-  } else if (result === "urgent") {
-    route.textContent = travelLabel(query.get("from"), query.get("to"), query.get("second"));
-    reference.textContent = "SAFIR-URGENT-DEMO";
     receipt.hidden = false;
   }
   details.hidden = false;
@@ -246,7 +250,7 @@ function sampleForms() {
       } else if (result === "payment") {
         goTo("confirmation/", { result, code: query.get("code"), mode: query.get("mode"), seats: query.get("seats") });
       } else if (result === "urgent") {
-        goTo("confirmation/", { result, from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
+        goTo("urgent/wait/", { started: String(Date.now()), from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
           second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination") });
       } else {
         goTo("confirmation/", { result });
@@ -268,11 +272,11 @@ function sampleForms() {
 }
 
 sampleForms();
-if (stages || document.querySelector(".quick-fields, .results-header, .urgent-submit")) {
+if (waitRoom || stages || document.querySelector(".quick-fields, .results-header, .urgent-submit")) {
   fetch(document.body.dataset.previewCatalog).then((response) => {
     if (!response.ok) throw new Error("Sample catalog not found.");
     return response.json();
-  }).then((catalog) => {
+  }).then(async (catalog) => {
     const cities = new Set(catalog.cities.map(({id}) => id));
     const from = query.get("from");
     const to = query.get("to");
@@ -290,6 +294,14 @@ if (stages || document.querySelector(".quick-fields, .results-header, .urgent-su
     const urgent = document.querySelector(".urgent-submit");
     if (urgent) urgentRoute(urgent.form, catalog, filters);
     showStage(catalog);
+    if (waitRoom) {
+      const { connectUrgentWait } = await import(document.body.dataset.previewWaitModule);
+      const started = Number(query.get("started"));
+      const elapsed = started > 0 && Number.isSafeInteger(started) ? Math.max(0, Date.now() - started) : 0;
+      const route = [filters.from, filters.to, query.get("second")]
+        .map((slug) => catalog.cities.find(({ id }) => id === slug)?.label).filter(Boolean);
+      connectUrgentWait(waitRoom, { status: "new", demo: true, remainingMs: Math.max(0, 180000 - elapsed), route });
+    }
     document.body.dataset.demoReady = "true";
   }).catch(() => {
     const main = document.querySelector("main");
