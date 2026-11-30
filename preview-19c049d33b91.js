@@ -128,7 +128,7 @@ function serviceResults(catalog, filters) {
 }
 
 function urgentRoute(form, catalog, filters) {
-  const {origin, destination} = form.elements;
+  const {origin, destination, passengers, vehicleClass} = form.elements;
   const radios = [...form.querySelectorAll('[name="journey"]')];
   const second = document.createElement("select");
   const label = document.createElement("label");
@@ -141,10 +141,14 @@ function urgentRoute(form, catalog, filters) {
   function update() {
     setChoices(destination, cities([origin.value]), destination.value);
     setChoices(second, cities([origin.value, destination.value]), second.value);
+    if (vehicleClass) {
+      const options = catalog.vehicleClasses.filter(({capacity}) => capacity >= Number(passengers.value));
+      setChoices(vehicleClass, options.map(({id, name}) => [String(id), name]), vehicleClass.value);
+    }
     label.hidden = second.disabled = !radios[1].checked;
     second.required = radios[1].checked;
   }
-  origin.value = filters.from;
+  origin.value = filters.from || (filters.to === "isfahan" ? "" : origin.value);
   setChoices(destination, cities([origin.value]), filters.to);
   form.addEventListener("change", update);
   update();
@@ -251,7 +255,8 @@ function sampleForms() {
         goTo("confirmation/", { result, code: query.get("code"), mode: query.get("mode"), seats: query.get("seats") });
       } else if (result === "urgent") {
         goTo("urgent/wait/", { started: String(Date.now()), from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
-          second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination") });
+          second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination"),
+          vehicle: fieldValue(form, "vehicleClass") });
       } else {
         goTo("confirmation/", { result });
       }
@@ -300,6 +305,11 @@ if (waitRoom || stages || document.querySelector(".quick-fields, .results-header
       const elapsed = started > 0 && Number.isSafeInteger(started) ? Math.max(0, Date.now() - started) : 0;
       const route = [filters.from, filters.to, query.get("second")]
         .map((slug) => catalog.cities.find(({ id }) => id === slug)?.label).filter(Boolean);
+      const vehicle = catalog.vehicleClasses.find(({ id }) => String(id) === query.get("vehicle"));
+      if (vehicle) {
+        waitRoom.querySelector("[data-wait-vehicle]").textContent = vehicle.name;
+        waitRoom.querySelector("[data-wait-vehicle-wrap]").hidden = false;
+      }
       connectUrgentWait(waitRoom, { status: "new", demo: true, remainingMs: Math.max(0, 180000 - elapsed), route });
     }
     document.body.dataset.demoReady = "true";

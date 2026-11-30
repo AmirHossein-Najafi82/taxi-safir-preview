@@ -390,6 +390,54 @@
   padding-block: clamp(28px, 4vw, 48px);
 }
 
+.safir-airport-section {
+  padding-block-start: clamp(18px, 3vw, 32px);
+  scroll-margin-block-start: 120px;
+}
+
+.safir-airport {
+  background: #fff9e8;
+  border: 1px solid #e5d6ae;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  padding: clamp(14px, 2.2vw, 25px);
+  display: flex;
+}
+
+.safir-airport-intro {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.safir-airport-intro h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.safir-airport-intro p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.safir-airport-actions {
+  gap: 9px;
+  display: grid;
+}
+
+.safir-airport-actions .button {
+  white-space: normal;
+  text-align: start;
+  max-width: 100%;
+}
+
+.safir-airport-actions .text-link {
+  min-height: 40px;
+  font-size: 14px;
+}
+
 .safir-home .section-heading {
   border: 0;
   margin-block-end: 16px;
