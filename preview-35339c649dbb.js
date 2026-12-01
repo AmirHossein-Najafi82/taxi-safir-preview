@@ -238,7 +238,7 @@ function showStage(catalog) {
   }
   const [heading, message] = messages[result];
   title.textContent = heading;
-  document.title = heading + " | تاکسی سفیر";
+  document.title = heading + " | " + document.querySelector('meta[name="application-name"]').content;
   stages.querySelector("[data-confirm-message]").textContent = message;
   if (result === "payment") {
     route.textContent = travelLabel(booking.trip.from, booking.trip.to);
