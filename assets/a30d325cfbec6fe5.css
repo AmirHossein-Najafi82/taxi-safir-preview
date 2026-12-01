@@ -1280,12 +1280,6 @@ a.metric:hover {
   }
 }
 
-.article-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 14px;
-  display: grid;
-}
-
 .article-tile {
   background: var(--white);
   border: 1px solid var(--border);

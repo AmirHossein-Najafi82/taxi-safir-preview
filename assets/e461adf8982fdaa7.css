@@ -1067,10 +1067,27 @@
   outline-color: var(--yellow);
 }
 
-.home-article-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+.article-strip {
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #d5bd7c transparent;
+  grid-template-rows: auto;
+  grid-auto-columns: min(86%, 335px);
+  grid-auto-flow: column;
+  gap: 14px;
+  max-inline-size: 100%;
+  padding-block: 4px 10px;
   display: grid;
+  overflow-x: auto;
+}
+
+.article-strip > * {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.article-strip > .article-tile:focus-visible {
+  outline-offset: -4px;
 }
 
 .home-article {
@@ -1452,7 +1469,7 @@
 }
 
 @media (max-width: 930px) {
-  .home-article-grid, .home-route-grid, .safir-footer-main {
+  .home-route-grid, .safir-footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1662,7 +1679,7 @@
     min-height: 26px;
   }
 
-  .home-featured-routes, .home-route-grid, .home-fleet-grid, .home-choice-grid, .home-article-grid, .safir-schedule-grid, .home-assistance {
+  .home-featured-routes, .home-route-grid, .home-fleet-grid, .home-choice-grid, .safir-schedule-grid, .home-assistance {
     grid-template-columns: minmax(0, 1fr);
   }
 
