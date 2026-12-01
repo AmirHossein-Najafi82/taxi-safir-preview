@@ -47,7 +47,7 @@ function quickBooking(form, catalog, filters) {
   dynamicNote.hidden = true;
   dateControls.after(dynamicNote);
   let urgent = false;
-  from.value = filters.from || from.value;
+  from.value = filters.from;
   setChoices(to, catalog.cities.filter(({id}) => id !== from.value).map(({id, label}) => [id, label]), filters.to);
   function times(selected) {
     const values = [...new Set(catalog.departures
@@ -162,7 +162,7 @@ function urgentRoute(form, catalog, filters) {
     label.hidden = second.disabled = !radios[1].checked;
     second.required = radios[1].checked;
   }
-  origin.value = filters.from || (filters.to === "isfahan" ? "" : origin.value);
+  origin.value = filters.from;
   setChoices(destination, cities([origin.value]), filters.to);
   if (vehicleClass) vehicleClass.value = query.get("vehicleClass") ?? "";
   form.addEventListener("change", update);

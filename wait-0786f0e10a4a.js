@@ -1,8 +1,27 @@
 const DURATION = 180_000;
 const persian = new Intl.NumberFormat("fa-IR", { useGrouping: false });
 const activeStatuses = new Set(["new", "claimed", "contacted", "quoted"]);
-const lanes = [1, 0, 2, 1, 2, 0, 1, 0, 2, 0, 1, 2];
-const travelMs = 1_850;
+const track = [
+  { coinLane: 1, blockedLanes: [] },
+  { coinLane: 0, blockedLanes: [] },
+  { coinLane: 2, blockedLanes: [1] },
+  { coinLane: 1, blockedLanes: [2] },
+  { coinLane: 2, blockedLanes: [0] },
+  { coinLane: 0, blockedLanes: [2] },
+  { coinLane: 1, blockedLanes: [0] },
+  { coinLane: 0, blockedLanes: [1] },
+  { coinLane: 2, blockedLanes: [0] },
+  { coinLane: 1, blockedLanes: [0, 2] },
+  { coinLane: 0, blockedLanes: [1] },
+  { coinLane: 1, blockedLanes: [0, 2] },
+];
+const metersPerWave = 80;
+const baseTravelMs = 1_850;
+const distanceAtTopSpeed = 800;
+const maxSpeedIncrease = .55;
+const arrival = .88;
+
+export const taxiGameInstructions = "با دکمه‌های چپ و راست از مانع‌ها رد شوید و چراغ‌های زرد را بگیرید.";
 
 export function waitCopy(status, remainingMs) {
   if (status === "coordinated") {
@@ -39,17 +58,21 @@ function taxiGame(game, signal) {
   const road = game.querySelector("[data-game-road]");
   const taxi = game.querySelector("[data-game-taxi]");
   const coin = game.querySelector("[data-game-coin]");
+  const obstacles = Array.from(game.querySelectorAll("[data-game-obstacle]"));
+  const markers = [coin, ...obstacles];
   const scoreOutput = game.querySelector("[data-game-score]");
+  const distanceOutput = game.querySelector("[data-game-distance]");
   const toggle = game.querySelector("[data-game-toggle]");
   const help = game.querySelector("[data-game-help]");
   const directions = Array.from(game.querySelectorAll("[data-game-direction]"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
-  let startedAt = 0;
+  let lastFrame = null;
   let lane = 1;
-  let lastMarker = -1;
-  let scored = false;
+  let lastWave = -1;
+  let resolved = false;
   let score = 0;
+  let distance = 0;
   let travel = 0;
 
   function measure() {
@@ -59,35 +82,54 @@ function taxiGame(game, signal) {
   function stop(label = "دوباره بازی کنید") {
     cancelAnimationFrame(frame);
     frame = 0;
-    coin.hidden = true;
+    for (const marker of markers) marker.hidden = true;
     game.dataset.playing = "false";
     setText(toggle, label);
     for (const control of directions) control.disabled = true;
   }
 
   function draw(now) {
-    const elapsed = now - startedAt;
-    const marker = Math.floor(elapsed / travelMs);
-    if (marker >= lanes.length) {
+    const elapsed = lastFrame === null ? 0 : Math.min(64, now - lastFrame);
+    lastFrame = now;
+    const speed = 1 + Math.min(1, distance / distanceAtTopSpeed) * maxSpeedIncrease;
+    distance += elapsed * metersPerWave * speed / baseTravelMs;
+    const waveIndex = Math.floor(distance / metersPerWave);
+    if (waveIndex >= track.length) {
+      setText(distanceOutput, persian.format(track.length * metersPerWave));
       stop();
       setText(help, "امتیاز این دور " + persian.format(score) + " شد.");
       return;
     }
-    const position = (elapsed % travelMs) / travelMs;
-    if (marker !== lastMarker) {
-      lastMarker = marker;
-      scored = false;
+    setText(distanceOutput, persian.format(Math.floor(distance / 5) * 5));
+    const wave = track[waveIndex];
+    const position = (distance % metersPerWave) / metersPerWave;
+    if (waveIndex !== lastWave) {
+      lastWave = waveIndex;
+      resolved = false;
       coin.hidden = false;
-      coin.dataset.lane = String(lanes[marker]);
-      measure();
+      coin.dataset.lane = String(wave.coinLane);
+      obstacles.forEach((obstacle, index) => {
+        const blockedLane = wave.blockedLanes[index];
+        obstacle.hidden = blockedLane === undefined;
+        if (blockedLane !== undefined) obstacle.dataset.lane = String(blockedLane);
+      });
     }
-    if (lane === lanes[marker] && !scored && position >= .83) {
-      scored = true;
-      coin.hidden = true;
-      setText(scoreOutput, persian.format(++score));
+    if (!resolved && position >= arrival) {
+      resolved = true;
+      if (wave.blockedLanes.includes(lane)) {
+        stop();
+        setText(help, "با مانع برخورد کردید. برای شروع یک دور تازه، دوباره بازی کنید.");
+        return;
+      }
+      if (lane === wave.coinLane) {
+        coin.hidden = true;
+        score += 1;
+        setText(scoreOutput, persian.format(score));
+      }
     }
-    const offset = reduced.matches ? travel * .83 : Math.round(position * travel);
-    coin.style.setProperty("--coin-y", offset + "px");
+    const offset = Math.round((reduced.matches ? arrival : position) * travel);
+    road.style.setProperty("--marker-y", offset + "px");
+    road.style.setProperty("--road-offset", (distance % 36) + "px");
     frame = requestAnimationFrame(draw);
   }
 
@@ -105,12 +147,15 @@ function taxiGame(game, signal) {
     lane = 1;
     taxi.dataset.lane = "1";
     score = 0;
-    lastMarker = -1;
+    distance = 0;
+    lastWave = -1;
+    lastFrame = null;
+    measure();
     setText(scoreOutput, "۰");
+    setText(distanceOutput, "۰");
     setText(toggle, "توقف بازی");
-    setText(help, "با دکمه‌های چپ و راست به چراغ‌های زرد برسید.");
+    setText(help, taxiGameInstructions);
     for (const control of directions) control.disabled = false;
-    startedAt = performance.now();
     game.dataset.playing = "true";
     frame = requestAnimationFrame(draw);
     scene.focus({ preventScroll: true });
