@@ -7,20 +7,16 @@
 }
 
 .safir-header ~ main section[id] {
-  scroll-margin-block-start: 143px;
+  scroll-margin-block-start: 128px;
 }
 
 .safir-header .header-row {
-  min-height: 73px;
+  min-height: 66px;
 }
 
 .header-utility {
-  color: #fffdf5;
-  background: #24241f;
-}
-
-.header-utility :focus-visible {
-  outline-color: var(--yellow);
+  background: #f7f5ef;
+  border-block-end: 1px solid #ede9df;
 }
 
 .header-utility-row, .header-contacts {
@@ -45,23 +41,23 @@
 }
 
 .header-demo {
-  color: #ffdf84;
+  color: #76571b;
   font-size: 12px;
-  font-weight: 740;
+  font-weight: 700;
 }
 
 .header-contact, .header-card summary {
-  color: #fffdf5;
+  min-height: 44px;
+  color: var(--ink);
   align-items: center;
   gap: 8px;
-  min-height: 44px;
   font-size: 13px;
   font-weight: 690;
   display: inline-flex;
 }
 
 .header-contact svg, .header-card summary svg {
-  color: #ffcf42;
+  color: #795711;
 }
 
 .header-contact span {
@@ -71,12 +67,11 @@
 }
 
 .header-contact small {
-  color: #e2dfd3;
+  color: #625f56;
   font-size: 12px;
 }
 
 .header-contact bdi {
-  color: #fff;
   font-variant-numeric: tabular-nums;
 }
 
@@ -130,8 +125,7 @@
 }
 
 .safir-home {
-  background: linear-gradient(180deg, #f2eee4, var(--paper) 720px);
-  padding-block: 26px 38px;
+  padding-block: clamp(18px, 3vw, 38px) 38px;
 }
 
 .safir-home-spacer {
@@ -139,142 +133,82 @@
 }
 
 .safir-hero {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(17px, 3.5vw, 50px);
   display: grid;
 }
 
 .safir-cover {
-  isolation: isolate;
-  color: #fffdf5;
-  background: #211f19;
-  border-radius: 22px;
-  align-items: start;
-  min-height: 502px;
-  display: flex;
-  position: relative;
-  overflow: hidden;
-}
-
-.safir-cover:after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(270deg, #1b1913db 0%, #1b19139c 33%, #1b19132e 74%), linear-gradient(#1b1913b3 0%, #0000 72%);
-  position: absolute;
-  inset: 0;
+  align-content: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 8px 0;
+  display: grid;
 }
 
 .safir-cover-image {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 45% 63%;
-}
-
-.safir-cover-copy {
-  padding: clamp(23px, 4vw, 49px);
-  position: relative;
+  width: min(100%, 570px);
+  height: auto;
+  margin-inline: auto;
+  display: block;
 }
 
 .safir-cover h1 {
-  margin-block: 0 12px;
-  font-size: clamp(34px, 3.85vw, 57px);
+  font-size: clamp(37px, 4.1vw, 61px);
   font-weight: 880;
   line-height: 1.14;
 }
 
 .safir-cover h1 em {
-  color: #ffd051;
+  color: #81590c;
+  white-space: nowrap;
   font-style: normal;
-  display: block;
 }
 
 .safir-cover p {
-  color: #fff9e7;
   max-width: 28ch;
+  color: var(--muted);
+  margin-block-start: 8px;
   font-size: clamp(14px, 1.3vw, 17px);
-}
-
-.cover-action {
-  color: #fff9e7;
-  background: #201d16cc;
-  border: 1px solid #fff9e799;
-  border-radius: 8px;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  margin-block-start: 12px;
-  padding-inline: 11px;
-  font-size: 13px;
-  font-weight: 760;
-  display: inline-flex;
-}
-
-.cover-action:hover {
-  background: #211f19;
-  border-color: #ffd051;
-}
-
-.cover-action svg, .safir-cover :focus-visible {
-  color: #ffd051;
-  outline-color: #ffd051;
 }
 
 .cover-routes {
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
-  margin-block-start: 19px;
+  gap: 4px 17px;
   display: flex;
 }
 
 .cover-routes a {
-  color: #fff6de;
-  background: #29261cdb;
-  border: 1px solid #ffdf8680;
-  border-radius: 6px;
+  color: #684a14;
   align-items: center;
   gap: 5px;
-  min-height: 37px;
-  padding: 5px 9px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 13px;
   font-weight: 680;
   display: inline-flex;
 }
 
 .cover-routes a:hover {
-  background: #473a1c;
-  border-color: #ffcf42;
-}
-
-.cover-routes svg {
-  color: #ffcf42;
+  text-underline-offset: 4px;
+  text-decoration: underline;
 }
 
 .safir-booking {
-  z-index: 1;
   background: var(--white);
-  border: 1px solid #e7ddc2;
-  border-block-start: 4px solid var(--yellow);
-  border-radius: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
   align-content: center;
-  gap: 18px;
-  margin-block: 24px;
-  margin-inline-start: -25px;
-  padding: clamp(16px, 2.4vw, 31px);
+  gap: 14px;
+  padding: clamp(14px, 2.4vw, 29px);
   display: grid;
-  position: relative;
-  box-shadow: 0 16px 42px -18px #3122095e;
+  box-shadow: 0 6px 24px -18px #2c231145;
 }
 
 .quick-heading {
-  align-items: center;
-  gap: 12px;
-  display: flex;
-}
-
-.quick-heading h2 {
-  font-size: clamp(23px, 2.45vw, 33px);
-  font-weight: 870;
+  font-size: clamp(22px, 2.45vw, 32px);
+  font-weight: 820;
 }
 
 .quick-controls {
@@ -293,7 +227,7 @@
 }
 
 .quick-switch {
-  background: #f4f0e5;
+  background: #f5f3ed;
   border-radius: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
@@ -316,9 +250,8 @@
 }
 
 .quick-switch button[aria-pressed="true"] {
-  background: #fff;
-  border-color: #e8dfca;
-  box-shadow: 0 1px 4px #3327100e;
+  background: #fff8dc;
+  border-color: #ead9a0;
 }
 
 .quick-switch button svg {
@@ -335,7 +268,7 @@
 }
 
 .quick-route-fields {
-  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
   align-items: end;
   gap: 7px;
   display: grid;
@@ -353,18 +286,18 @@
 }
 
 .quick-fields .input-label select {
-  background: #fcfaf6;
+  background: #faf9f5;
   width: 100%;
   min-width: 0;
-  min-height: 47px;
+  min-height: 46px;
 }
 
 .quick-swap {
-  background: #fff6d9;
-  border: 1px solid #eedca6;
+  border: 1px solid var(--border);
+  background: #faf8ef;
   border-radius: 8px;
   place-items: center;
-  min-height: 47px;
+  min-height: 46px;
   display: grid;
 }
 
@@ -372,14 +305,13 @@
   color: #59513e;
   background: #faf7ee;
   border-radius: 8px;
-  min-height: 74px;
-  padding: 12px;
+  padding: 10px;
   font-size: 14px;
 }
 
 .quick-submit {
   width: 100%;
-  min-height: 53px;
+  min-height: 49px;
 }
 
 .quick-submit svg:last-child {
@@ -509,13 +441,13 @@
   background: #d9eade;
 }
 
-.fleet-intro, .fares-intro {
+.fares-intro {
   color: #fff7de;
   background: #24231d;
   border-color: #24231d;
 }
 
-.fleet-intro p, .fares-intro p {
+.fares-intro p {
   color: #e5dac0;
 }
 
@@ -583,18 +515,32 @@
   margin-inline-end: 10px;
 }
 
-.fleet-page-photo {
-  margin: 0;
+.fleet-page {
+  gap: clamp(18px, 2.7vw, 30px);
 }
 
-.fleet-options .button-row {
-  align-self: end;
-  margin-block-start: auto;
+.fleet-intro {
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  background: none;
+  border-radius: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 0 clamp(16px, 2.8vw, 27px);
 }
 
-.fleet-options .button {
-  white-space: normal;
-  text-align: start;
+.fleet-intro p {
+  max-width: 61ch;
+}
+
+.fleet-intro .text-link {
+  min-height: 44px;
+}
+
+.fleet-preview-note {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .vehicle-filter-summary {
@@ -711,7 +657,7 @@
   border-color: #d8bb6d;
 }
 
-.home-route-photo, .home-fleet-photo, .home-article-photo {
+.home-route-photo, .home-article-photo {
   background: var(--sand);
   position: relative;
   overflow: hidden;
@@ -721,7 +667,7 @@
   aspect-ratio: 1.9;
 }
 
-.home-route-photo img, .home-fleet-photo img, .home-article-photo img {
+.home-route-photo img, .home-article-photo img {
   object-fit: cover;
 }
 
@@ -863,16 +809,6 @@
   font-size: 13px;
 }
 
-.home-fleet-photo {
-  aspect-ratio: 3.8;
-  border-radius: 17px;
-  margin-block-end: 14px;
-}
-
-.home-fleet-photo img {
-  object-position: center 57%;
-}
-
 .home-fleet-card, .home-choice {
   align-content: start;
   gap: 10px;
@@ -880,30 +816,39 @@
   display: grid;
 }
 
-.home-fleet-card {
-  border-block-start: 3px solid #efc549;
+.vehicle-cutout {
+  object-fit: contain;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  display: block;
 }
 
-.home-fleet-top {
-  align-items: center;
-  gap: 10px;
-  display: flex;
+.vehicle-card-spec {
+  gap: 5px;
+  min-width: 0;
+  display: grid;
+}
+
+.vehicle-card-category {
+  color: #76571b;
+  font-size: 13px;
 }
 
 .home-fleet-card h3, .home-choice h3 {
   font-size: 20px;
 }
 
-.home-fleet-card > p, .home-choice p, .home-article-copy p {
+.home-choice p, .home-article-copy p {
   color: var(--muted);
   font-size: 14px;
 }
 
 .home-fleet-facts {
-  color: #625c4f;
+  color: #575448;
   flex-wrap: wrap;
-  gap: 5px 14px;
-  font-size: 13px;
+  gap: 5px 15px;
+  font-size: 14px;
   display: flex;
 }
 
@@ -915,19 +860,32 @@
 
 .home-fleet-fare {
   border-block-start: 1px solid var(--border);
-  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 4px 12px;
   padding-block-start: 8px;
-  font-size: 14px;
-  display: grid;
+  font-size: 13px;
+  display: flex;
 }
 
 .home-fleet-fare span {
   color: var(--muted);
 }
 
-.home-fleet-card a {
-  border-color: #b7984e;
-  justify-self: start;
+.vehicle-card-prices {
+  gap: 3px;
+  display: grid;
+}
+
+.vehicle-card-actions {
+  gap: 4px 14px;
+}
+
+.vehicle-card-actions a {
+  min-height: 44px;
+  padding-inline: 3px;
+  font-size: 14px;
 }
 
 .home-fare-table {
@@ -1458,13 +1416,13 @@
   .safir-header .header-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 8px;
-    min-height: 99px;
+    min-height: 91px;
     display: grid;
   }
 
   .safir-header .header-row .brand {
     justify-self: start;
-    padding-block: 7px;
+    padding-block: 5px;
   }
 
   .safir-header .site-nav {
@@ -1481,7 +1439,7 @@
   }
 
   .safir-header ~ main section[id] {
-    scroll-margin-block-start: 164px;
+    scroll-margin-block-start: 148px;
   }
 
   .safir-home {
@@ -1490,37 +1448,34 @@
 
   .safir-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 13px;
+    gap: 12px;
   }
 
   .safir-cover {
-    border-radius: 16px;
-    min-height: 190px;
-  }
-
-  .safir-cover:after {
-    background: linear-gradient(270deg, #1b1913fa, #1b1913d6 49%, #1b191333 100%);
-  }
-
-  .safir-cover-image {
-    object-position: center 65%;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 4px 12px;
+    padding: 7px 4px 2px;
   }
 
   .safir-cover-copy {
-    padding: 17px 18px;
+    display: contents;
   }
 
   .safir-cover h1 {
-    margin-block: 6px 7px;
-    font-size: clamp(29px, 6vw, 38px);
+    grid-column: 1 / -1;
+    font-size: clamp(27px, 7.5vw, 46px);
   }
 
   .safir-cover p {
-    max-width: 34ch;
+    max-width: 21ch;
+    margin-block-start: 0;
   }
 
-  .cover-action {
-    margin-block-start: 7px;
+  .safir-cover-image {
+    justify-self: end;
+    width: min(100%, 335px);
+    margin-inline: 0;
   }
 
   .cover-routes {
@@ -1528,9 +1483,16 @@
   }
 
   .safir-booking {
-    border-radius: 16px;
-    gap: 13px;
-    margin: 0;
+    border-radius: 15px;
+    gap: 10px;
+  }
+
+  .quick-fieldset {
+    gap: 10px;
+  }
+
+  .quick-fields select {
+    font-size: 16px;
   }
 
   .quick-controls > .safir-loading {
@@ -1607,12 +1569,8 @@
     width: 14px;
   }
 
-  .safir-cover h1 em {
-    display: inline;
-  }
-
-  .safir-cover {
-    min-height: 173px;
+  .safir-header .header-row .brand small {
+    display: none;
   }
 
   .header-utility-actions {
@@ -1642,8 +1600,33 @@
     aspect-ratio: auto;
   }
 
-  .home-fleet-photo {
-    aspect-ratio: 2.6;
+  .vehicle-card-illustrated {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-areas: "spec car"
+                         "fare fare"
+                         "actions actions";
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .vehicle-card-illustrated .vehicle-cutout {
+    grid-area: car;
+  }
+
+  .vehicle-card-illustrated .vehicle-card-spec {
+    grid-area: spec;
+  }
+
+  .vehicle-card-illustrated .home-fleet-fare {
+    grid-area: fare;
+  }
+
+  .vehicle-card-illustrated .vehicle-card-actions {
+    grid-area: actions;
+  }
+
+  .vehicle-card-illustrated h3 {
+    font-size: clamp(16px, 4.8vw, 20px);
   }
 
   .home-fare-table th, .home-fare-table td {
@@ -1711,7 +1694,7 @@
   }
 
   .safir-cover h1 {
-    font-size: 25px;
+    font-size: clamp(24px, 7.2vw, 27px);
   }
 
   .safir-header ~ main section[id] {
@@ -1732,15 +1715,6 @@
     animation: .18s cubic-bezier(.19, .68, .32, 1) both safir-soft-enter;
   }
 
-  .cover-action > svg:last-child {
-    transition: transform .16s ease-out;
-    animation: .36s ease-out safir-arrow-ready;
-  }
-
-  .cover-action:focus-visible > svg:last-child {
-    transform: translateX(-4px);
-  }
-
   .quick-submit:active, .quick-swap:active {
     transform: translateY(1px);
   }
@@ -1756,10 +1730,6 @@
 
     .home-route:focus-within .home-route-photo img, .home-route:hover .home-route-photo img {
       transform: scale(1.035);
-    }
-
-    .cover-action:hover > svg:last-child {
-      transform: translateX(-4px);
     }
   }
 }
@@ -1781,16 +1751,6 @@
 
   to {
     transform: translateX(-100%);
-  }
-}
-
-@keyframes safir-arrow-ready {
-  from {
-    transform: translateX(5px);
-  }
-
-  to {
-    transform: translateX(0);
   }
 }
 

@@ -43,7 +43,7 @@ function quickBooking(form, catalog, filters) {
   const text = [...submit.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
   const dynamicNote = document.createElement("p");
   dynamicNote.className = "quick-note";
-  dynamicNote.textContent = "مشخصات مسیر به فرم درخواست منتقل می‌شود.";
+  dynamicNote.textContent = "پس از ثبت درخواست، کرایه و خودرو تلفنی هماهنگ می‌شوند.";
   dynamicNote.hidden = true;
   dateControls.after(dynamicNote);
   let urgent = false;
