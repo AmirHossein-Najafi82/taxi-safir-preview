@@ -331,48 +331,89 @@
   background: #fff9e8;
   border: 1px solid #e5d6ae;
   border-radius: 16px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px 28px;
-  padding: clamp(14px, 2.2vw, 25px);
-  display: flex;
-}
-
-.safir-airport-intro {
-  align-items: center;
   gap: 12px;
-  display: flex;
-}
-
-.safir-airport-intro h2 {
-  font-size: clamp(22px, 2.2vw, 30px);
-}
-
-.safir-airport-intro p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.safir-airport-intro .text-link {
-  min-height: 36px;
-  font-size: 14px;
-}
-
-.safir-airport-actions {
-  gap: 9px;
+  padding: clamp(14px, 2.2vw, 25px);
   display: grid;
 }
 
-.safir-airport-actions .button {
-  white-space: normal;
-  text-align: start;
-  max-width: 100%;
+.safir-airport-heading, .safir-airport-intro {
+  align-items: center;
+  gap: 9px;
+  display: flex;
 }
 
-.safir-airport-actions .text-link {
-  min-height: 40px;
+.safir-airport-heading {
+  justify-content: space-between;
+}
+
+.safir-airport-intro {
+  min-width: 0;
+}
+
+.safir-airport-intro .icon-tile {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
+
+.safir-airport-intro h2 {
+  font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.safir-airport-heading .text-link {
+  flex-shrink: 0;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.safir-airport-routes, .safir-airport-actions {
+  gap: 8px;
+  display: grid;
+}
+
+.safir-airport-routes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.safir-airport-route {
+  text-align: start;
+  background: #fffefa;
+  border-color: #e2d5b4;
+  justify-content: space-between;
+}
+
+.safir-airport-route:hover {
+  border-color: #b89b52;
+}
+
+.safir-airport-request {
+  border-block-start: 1px solid #e9dfc4;
+  grid-template-columns: auto minmax(0, 400px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding-block-start: 11px;
+  display: grid;
+}
+
+.safir-airport-request p {
   font-size: 14px;
+  font-weight: 730;
+}
+
+.safir-airport-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.safir-airport-route, .safir-airport-actions .button {
+  white-space: normal;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+.safir-airport-fallback {
+  justify-self: start;
+  min-height: 44px;
 }
 
 .safir-home .section-heading {
@@ -644,6 +685,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 13px;
   display: grid;
+}
+
+.home-route-preview {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
 }
 
 .home-route, .home-choice, .home-fleet-card, .home-article {
@@ -1503,6 +1548,32 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .home-featured-routes.home-route-preview {
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #d5bd7c transparent;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: none;
+    grid-auto-columns: min(90%, 405px);
+    grid-auto-flow: column;
+    padding-block-end: 9px;
+    overflow-x: auto;
+  }
+
+  .home-route-preview .home-route {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .home-route-preview .home-route-featured {
+    grid-template-columns: minmax(0, .55fr) minmax(0, 1fr);
+    display: grid;
+  }
+
+  .home-route-preview .home-route-photo {
+    aspect-ratio: auto;
+  }
+
   .airport-search-grid, .faq-page-layout, .info-page {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1530,6 +1601,10 @@
 }
 
 @media (max-width: 560px) {
+  .safir-airport-request {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .service-intro {
     border-radius: 15px;
   }
