@@ -179,6 +179,8 @@ section[id] {
 .brand-wordmark {
   white-space: nowrap;
   font-weight: 900;
+  line-height: 1.35;
+  display: block;
 }
 
 .brand small {
@@ -472,6 +474,19 @@ section[id] {
 
 .form-section:disabled {
   opacity: .68;
+}
+
+.scheduled-fields {
+  margin-block-start: 12px;
+}
+
+.scheduled-fields[hidden] {
+  display: none;
+}
+
+.scheduled-confirmation {
+  max-width: 560px;
+  margin-inline: auto;
 }
 
 .input-grid {

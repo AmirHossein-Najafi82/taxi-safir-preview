@@ -142,22 +142,37 @@ function serviceResults(catalog, filters) {
 }
 
 function urgentRoute(form, catalog, filters) {
-  const {origin, destination, passengers, vehicleClass} = form.elements;
+  const {origin, destination, passengers, vehicleClass, travelDate, rideOption} = form.elements;
   const radios = [...form.querySelectorAll('[name="journey"]')];
+  const timing = [...form.querySelectorAll('[name="tripTiming"]')];
   const second = document.createElement("select");
   const label = document.createElement("label");
   label.className = "input-label";
   label.append("مقصد دوم", second);
   second.name = "secondDestination";
   second.append(new Option("انتخاب مقصد دوم", ""));
-  form.querySelector(".journey-options").closest(".input-grid").append(label);
+  radios[0].closest(".input-grid").append(label);
+  timing[1].checked = query.get("schedule") === "1";
+  travelDate.value = query.get("day") ?? "";
+  travelDate.min = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const cities = (omit) => catalog.cities.filter(({id}) => !omit.includes(id)).map(({id,label}) => [id,label]);
   function update() {
+    const scheduled = timing[1].checked;
+    const rear = scheduled && rideOption.value === "rear";
+    const maximum = scheduled && rideOption.value === "front" ? 1 : rear ? 5 : 6;
+    const count = Math.min(Number(passengers.value), maximum);
+    form.querySelector(".scheduled-fields").hidden = travelDate.disabled = rideOption.disabled = !scheduled;
+    for (const option of passengers.options) option.disabled = Number(option.value) > maximum;
+    passengers.value = String(count);
+    const button = form.querySelector(".urgent-submit");
+    button.firstChild.textContent = scheduled ? "ثبت رزرو برای هماهنگی " : "ثبت درخواست فوری ";
     setChoices(destination, cities([origin.value]), destination.value);
     setChoices(second, cities([origin.value, destination.value]), second.value);
     if (vehicleClass) {
-      const options = catalog.vehicleClasses.filter(({capacity}) => capacity >= Number(passengers.value));
+      const options = catalog.vehicleClasses.filter(({capacity}) => capacity >= count + Number(rear));
       setChoices(vehicleClass, options.map(({id, name}) => [String(id), name]), vehicleClass.value);
+      vehicleClass.required = scheduled;
+      vehicleClass.options[0].textContent = scheduled ? "انتخاب خودرو" : "فرقی ندارد";
     }
     label.hidden = second.disabled = !radios[1].checked;
     second.required = radios[1].checked;
@@ -186,9 +201,10 @@ function selectedBooking(catalog) {
   const mode = query.get("mode");
   const trip = catalog.departures.find((item) => item.code === code);
   const seats = Number(query.get("seats"));
-  if (!trip || !["seat", "private"].includes(mode) || !trip[mode]) return null;
-  if (!Number.isInteger(seats) || seats < 1 || seats > (mode === "private" ? 1 : Math.min(trip.available, 6))) return null;
-  const amount = (mode === "private" ? trip.privateRial : seats * trip.seatRial) / 10;
+  if (!trip || !["seat", "front", "rear", "private"].includes(mode) || !trip[mode]) return null;
+  const limit = { seat: trip.available, front: 1, rear: trip.rearAvailable, private: trip.capacity }[mode];
+  if (!Number.isInteger(seats) || seats < 1 || seats > Math.min(limit, 6)) return null;
+  const amount = trip[mode + "Rial"] * (mode === "private" ? 1 : seats) / 10;
   return { trip, mode, seats, amount };
 }
 
@@ -208,7 +224,8 @@ function showStage(catalog) {
     const { trip, mode, seats, amount } = booking;
     route.textContent = travelLabel(trip.from, trip.to);
     stages.querySelector("[data-stage-service]").textContent = [
-      trip.vehicle, dayLabel(trip.day), faDigits(trip.time), mode === "private" ? "دربست" : numbers.format(seats) + " صندلی",
+      trip.vehicle, dayLabel(trip.day), faDigits(trip.time),
+      { private: "دربست", front: "صندلی جلو", rear: "صندلی عقب", seat: "صندلی" }[mode], numbers.format(seats) + " نفر",
     ].join(" · ");
     stages.querySelector("[data-stage-amount]").textContent = numbers.format(amount) + " تومان";
     reference.textContent = trip.code;
@@ -231,8 +248,11 @@ function showStage(catalog) {
     payment: ["واریز نمونه ثبت شد", "وضعیت رزرو نمونه در انتظار بررسی واریز است."],
     support: ["پیام نمونه ثبت شد", "وضعیت گفت‌وگوی نمونه در انتظار پاسخ پشتیبانی است."],
     driver: ["درخواست همکاری نمونه ثبت شد", "وضعیت پروندهٔ نمونه در انتظار بررسی مدارک است."],
+    scheduled: ["درخواست رزرو نمونه ثبت شد", "در نسخهٔ عملیاتی، خودرو و کرایه با تماس هماهنگ می‌شود."],
   };
-  if (!Object.hasOwn(messages, result) || (result === "payment" && !booking)) {
+  const scheduledDay = query.get("day") ?? "";
+  if (!Object.hasOwn(messages, result) || (result === "payment" && !booking)
+      || (result === "scheduled" && (!/^20\d{2}-\d{2}-\d{2}$/.test(scheduledDay) || Number.isNaN(Date.parse(scheduledDay))))) {
     empty.hidden = false;
     return;
   }
@@ -245,12 +265,17 @@ function showStage(catalog) {
     reference.textContent = booking.trip.code;
     receipt.hidden = false;
   }
+  if (result === "scheduled") {
+    route.textContent = travelLabel(query.get("from"), query.get("to"), query.get("second"));
+    reference.textContent = dayLabel(scheduledDay);
+    receipt.hidden = false;
+  }
   details.hidden = false;
   title.focus();
 }
 
 function sampleForms() {
-  const samples = { name: "مسافر نمونه", phone: document.body.dataset.previewPhone, subject: "راهنمای سفر", text: "لطفاً درباره شرایط رزرو راهنمایی کنید.", vehicle: "سدان نمونه" };
+  const samples = { name: "مسافر نمونه", firstName: "مسافر", lastName: "نمونه", phone: document.body.dataset.previewPhone, subject: "راهنمای سفر", text: "لطفاً درباره شرایط رزرو راهنمایی کنید.", vehicle: "سدان نمونه" };
   for (const form of document.querySelectorAll("[data-preview-form]")) {
     for (const [name, value] of Object.entries(samples)) {
       const input = form.elements.namedItem(name);
@@ -258,7 +283,7 @@ function sampleForms() {
     }
     const total = form.querySelector(".reservation-total strong");
     const amount = total ? Number(asciiDigits(total.textContent).replace(/[^0-9]/g, "")) : 0;
-    if (total) form.elements.namedItem("seats")?.addEventListener("change", (event) => {
+    if (total && form.dataset.mode !== "private") form.elements.namedItem("seats")?.addEventListener("change", (event) => {
       total.textContent = numbers.format(amount * Number(event.target.value)) + " تومان";
     });
     form.addEventListener("submit", (event) => {
@@ -269,9 +294,13 @@ function sampleForms() {
       } else if (result === "payment") {
         goTo("confirmation/", { result, code: query.get("code"), mode: query.get("mode"), seats: query.get("seats") });
       } else if (result === "urgent") {
-        goTo("urgent/wait/", { started: String(Date.now()), from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
-          second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination"),
-          vehicle: fieldValue(form, "vehicleClass") });
+        const cities = { from: fieldValue(form, "origin"), to: fieldValue(form, "destination"),
+          second: form.elements.namedItem("secondDestination")?.disabled ? "" : fieldValue(form, "secondDestination") };
+        if (fieldValue(form, "tripTiming") === "scheduled") {
+          goTo("confirmation/", { result: "scheduled", ...cities, day: fieldValue(form, "travelDate") });
+        } else {
+          goTo("urgent/wait/", { started: String(Date.now()), ...cities, vehicle: fieldValue(form, "vehicleClass") });
+        }
       } else {
         goTo("confirmation/", { result });
       }
