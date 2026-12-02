@@ -1,4 +1,23 @@
 /* [project]/app/(public)/public.css [app-client] (css) */
+:root {
+  --mint-surface: #e6f6ee;
+  --mint-tile: #cceee0;
+  --mint-line: #a9cebe;
+  --mint-ink: #105044;
+  --sky-surface: #e8f5fb;
+  --sky-tile: #cfeaf8;
+  --sky-line: #a9cdda;
+  --sky-ink: #174c62;
+  --peach-surface: #fff1e5;
+  --peach-tile: #ffddbf;
+  --peach-line: #e5bf9f;
+  --peach-ink: #793b15;
+  --petrol: #103c35;
+  --petrol-light: #165548;
+  --petrol-muted: #d3e9e1;
+  --petrol-line: #7ba69a;
+}
+
 .safir-header {
   z-index: 20;
   background: #fffefb;
@@ -19,8 +38,8 @@
 }
 
 .header-utility {
-  background: #f7f5ef;
-  border-block-end: 1px solid #ede9df;
+  background: #fff5d8;
+  border-block-end: 1px solid #f0e0ae;
 }
 
 .header-utility-row, .header-contacts {
@@ -129,6 +148,7 @@
 }
 
 .safir-home {
+  background: radial-gradient(min(112vw, 1140px) 530px at 100% -120px, #ffe58e, #fff0bf 43%, #0000 86%);
   padding-block: clamp(18px, 3vw, 38px) 38px;
 }
 
@@ -152,6 +172,7 @@
 }
 
 .safir-cover-image {
+  background: radial-gradient(at 56% 54%, #ffde72 0%, #ffeab230 60%, #0000 73%);
   width: min(100%, 570px);
   height: auto;
   margin-inline: auto;
@@ -165,7 +186,7 @@
 }
 
 .safir-cover h1 em {
-  color: #81590c;
+  color: var(--mint-ink);
   white-space: nowrap;
   font-style: normal;
 }
@@ -185,10 +206,10 @@
 }
 
 .cover-routes a {
-  color: #684a14;
+  min-height: 44px;
+  color: var(--mint-ink);
   align-items: center;
   gap: 5px;
-  min-height: 44px;
   font-size: 13px;
   font-weight: 680;
   display: inline-flex;
@@ -201,13 +222,13 @@
 
 .safir-booking {
   background: var(--white);
-  border: 1px solid var(--border);
+  box-shadow: inset 0 3px var(--yellow), 0 12px 32px -22px #704d1066;
+  border: 1px solid #eacb75;
   border-radius: 18px;
   align-content: center;
   gap: 14px;
   padding: clamp(14px, 2.4vw, 29px);
   display: grid;
-  box-shadow: 0 6px 24px -18px #2c231145;
 }
 
 .quick-heading {
@@ -231,7 +252,7 @@
 }
 
 .quick-switch {
-  background: #f5f3ed;
+  background: var(--mint-surface);
   border-radius: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
@@ -240,13 +261,14 @@
 }
 
 .quick-switch button {
+  min-height: 44px;
+  color: var(--mint-ink);
   background: none;
   border: 1px solid #0000;
   border-radius: 7px;
   justify-content: center;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
   padding: 6px 4px;
   font-size: 14px;
   font-weight: 750;
@@ -254,12 +276,19 @@
 }
 
 .quick-switch button[aria-pressed="true"] {
-  background: #fff8dc;
-  border-color: #ead9a0;
+  color: #62480e;
+  background: #ffe69d;
+  border-color: #916d20;
+  font-weight: 820;
 }
 
-.quick-switch button svg {
-  color: #755512;
+.quick-switch button:last-child {
+  color: var(--peach-ink);
+}
+
+.quick-switch button:last-child[aria-pressed="true"] {
+  background: var(--peach-tile);
+  border-color: #a66033;
 }
 
 .quick-fieldset, .reservation-fields {
@@ -290,24 +319,26 @@
 }
 
 .quick-fields .input-label select {
-  background: #faf9f5;
+  background: #f6fbf8;
+  border-color: #6a8c80;
   width: 100%;
   min-width: 0;
   min-height: 46px;
 }
 
 .quick-swap {
-  border: 1px solid var(--border);
-  background: #faf8ef;
+  min-height: 46px;
+  color: var(--mint-ink);
+  background: var(--mint-surface);
+  border: 1px solid #668c7e;
   border-radius: 8px;
   place-items: center;
-  min-height: 46px;
   display: grid;
 }
 
 .quick-note {
-  color: #59513e;
-  background: #faf7ee;
+  color: var(--peach-ink);
+  background: var(--peach-surface);
   border-radius: 8px;
   padding: 10px;
   font-size: 14px;
@@ -332,8 +363,8 @@
 }
 
 .safir-airport {
-  background: #fff9e8;
-  border: 1px solid #e5d6ae;
+  border: 1px solid var(--sky-line);
+  background: linear-gradient(120deg, #f3fafc, var(--sky-surface));
   border-radius: 16px;
   gap: 12px;
   padding: clamp(14px, 2.2vw, 25px);
@@ -355,18 +386,22 @@
 }
 
 .safir-airport-intro .icon-tile {
-  flex-shrink: 0;
   width: 38px;
   height: 38px;
+  color: var(--sky-ink);
+  background: var(--sky-tile);
+  flex-shrink: 0;
 }
 
 .safir-airport-intro h2 {
+  color: var(--sky-ink);
   font-size: clamp(20px, 2.2vw, 28px);
 }
 
 .safir-airport-heading .text-link {
-  flex-shrink: 0;
   min-height: 44px;
+  color: var(--sky-ink);
+  flex-shrink: 0;
   font-size: 13px;
 }
 
@@ -380,18 +415,20 @@
 }
 
 .safir-airport-route {
+  color: var(--sky-ink);
+  background: var(--white);
   text-align: start;
-  background: #fffefa;
-  border-color: #e2d5b4;
+  border-color: #6a8d9c;
   justify-content: space-between;
 }
 
-.safir-airport-route:hover {
-  border-color: #b89b52;
+.safir-airport-route:is(a, :enabled):hover {
+  background: var(--sky-tile);
+  border-color: var(--sky-ink);
 }
 
 .safir-airport-request {
-  border-block-start: 1px solid #e9dfc4;
+  border-block-start: 1px solid var(--sky-line);
   grid-template-columns: auto minmax(0, 400px);
   justify-content: space-between;
   align-items: center;
@@ -431,7 +468,7 @@
 }
 
 .safir-home .section-heading .text-link {
-  color: #664b11;
+  color: var(--mint-ink);
 }
 
 .service-page {
@@ -472,28 +509,33 @@
 }
 
 .airport-intro {
-  background: linear-gradient(110deg, #fffdfa, #fff1c3);
-  border-color: #e8d598;
+  background: linear-gradient(110deg, #f9fdff, var(--sky-tile));
+  border-color: var(--sky-line);
+}
+
+.airport-intro .service-intro-icon {
+  color: var(--sky-ink);
+  background: var(--sky-tile);
 }
 
 .routes-intro {
-  background: #edf4ef;
-  border-color: #dce9e0;
+  background: linear-gradient(110deg, #f8fdfb, var(--mint-surface));
+  border-color: var(--mint-line);
 }
 
 .routes-intro .service-intro-icon {
-  color: var(--green);
-  background: #d9eade;
+  color: var(--mint-ink);
+  background: var(--mint-tile);
 }
 
 .fares-intro {
-  color: #fff7de;
-  background: #24231d;
-  border-color: #24231d;
+  background: linear-gradient(120deg, var(--petrol), var(--petrol-light));
+  color: #fffaf0;
+  border-color: var(--petrol);
 }
 
 .fares-intro p {
-  color: #e5dac0;
+  color: var(--petrol-muted);
 }
 
 .fares-intro .service-intro-icon {
@@ -502,7 +544,13 @@
 }
 
 .faq-intro {
-  background: #f7f0dd;
+  background: var(--peach-surface);
+  border-color: var(--peach-line);
+}
+
+.faq-intro .service-intro-icon {
+  color: var(--peach-ink);
+  background: var(--peach-tile);
 }
 
 .service-section, .airport-search {
@@ -555,8 +603,13 @@
   margin-block: 7px 12px;
 }
 
+.airport-help {
+  background: var(--sky-surface);
+  border-color: var(--sky-line);
+}
+
 .airport-help > svg {
-  color: #9c7621;
+  color: var(--sky-ink);
   margin-inline-end: 10px;
 }
 
@@ -702,8 +755,13 @@
   overflow: hidden;
 }
 
-.home-route:hover {
-  border-color: #d8bb6d;
+.home-route {
+  border-color: var(--mint-line);
+  background: #f8fcfa;
+}
+
+.home-route:focus-within, .home-route:hover {
+  border-color: #6a9f90;
 }
 
 .home-route-photo, .home-article-photo {
@@ -732,7 +790,7 @@
 }
 
 .home-route-copy h3 svg {
-  color: #795512;
+  color: var(--mint-ink);
 }
 
 .home-route-copy p {
@@ -749,7 +807,7 @@
 }
 
 .home-route-time svg {
-  color: #795512;
+  color: var(--mint-ink);
 }
 
 .home-route-time small {
@@ -758,13 +816,13 @@
 }
 
 .home-route-copy a, .home-choice a, .home-article-copy a {
-  color: #6c5017;
+  color: var(--mint-ink);
   font-size: 14px;
 }
 
 .home-more-routes {
-  border: 1px solid var(--border);
-  background: #fcfaf3;
+  border: 1px solid var(--mint-line);
+  background: var(--mint-surface);
   border-radius: 12px;
   margin-block-start: 13px;
   padding: 0 13px;
@@ -797,7 +855,7 @@
 }
 
 .safir-schedules {
-  background: #f1eee5;
+  background: var(--mint-surface);
 }
 
 .safir-schedule-grid {
@@ -808,7 +866,7 @@
 
 .safir-schedule {
   background: var(--white);
-  border: 1px solid #e5dfd2;
+  border: 1px solid var(--mint-line);
   border-radius: 13px;
   gap: 10px;
   min-width: 0;
@@ -854,7 +912,7 @@
 }
 
 .safir-schedule a {
-  color: #664b11;
+  color: var(--mint-ink);
   font-size: 13px;
 }
 
@@ -871,6 +929,18 @@
   min-width: 0;
   height: auto;
   display: block;
+}
+
+.vehicle-card-illustrated .vehicle-cutout {
+  background: radial-gradient(ellipse at center, var(--vehicle-glow, #ffeaab), transparent 71%);
+}
+
+.vehicle-card-illustrated:nth-child(3n+2) {
+  --vehicle-glow: var(--mint-tile);
+}
+
+.vehicle-card-illustrated:nth-child(3n+3) {
+  --vehicle-glow: var(--sky-tile);
 }
 
 .vehicle-card-spec {
@@ -954,7 +1024,7 @@
 
 .home-fare-table thead {
   color: #322611;
-  background: #fff2c7;
+  background: #ffe69d;
 }
 
 .home-fare-table thead th:first-child {
@@ -1002,18 +1072,43 @@
 }
 
 .home-choice {
-  background: #fff;
+  --choice-surface: var(--mint-surface);
+  --choice-tile: var(--mint-tile);
+  --choice-line: var(--mint-line);
+  --choice-ink: var(--mint-ink);
+  background: var(--choice-surface);
+  border-color: var(--choice-line);
   grid-template-rows: auto auto 1fr auto;
 }
 
+.home-choice:nth-child(2) {
+  --choice-surface: var(--peach-surface);
+  --choice-tile: var(--peach-tile);
+  --choice-line: var(--peach-line);
+  --choice-ink: var(--peach-ink);
+}
+
+.home-choice:nth-child(3) {
+  --choice-surface: var(--sky-surface);
+  --choice-tile: var(--sky-tile);
+  --choice-line: var(--sky-line);
+  --choice-ink: var(--sky-ink);
+}
+
+.home-choice .icon-tile {
+  color: var(--choice-ink);
+  background: var(--choice-tile);
+}
+
 .home-choice a {
+  color: var(--choice-ink);
   justify-self: start;
 }
 
 .home-assistance {
   color: #fffaf0;
+  background: linear-gradient(125deg, var(--petrol), var(--petrol-light));
   border-block-start: 4px solid var(--yellow);
-  background: #292821;
   border-radius: 18px;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
@@ -1032,7 +1127,7 @@
 }
 
 .home-assistance p {
-  color: #e8e2d1;
+  color: var(--petrol-muted);
 }
 
 .home-assistance .text-link {
@@ -1045,8 +1140,8 @@
 }
 
 .home-assistance-links a {
+  border: 1px solid var(--petrol-line);
   color: #fff6dc;
-  border: 1px solid #635c46;
   border-radius: 8px;
   justify-content: space-between;
   align-items: center;
@@ -1059,8 +1154,8 @@
 }
 
 .home-assistance-links a:hover {
-  background: #3a3528;
-  border-color: #c49b39;
+  background: #24685a;
+  border-color: #ffdf87;
 }
 
 .home-assistance-links a > svg {
@@ -1115,7 +1210,7 @@
 }
 
 .home-article-copy > span {
-  color: #725719;
+  color: var(--peach-ink);
   font-size: 12px;
   font-weight: 720;
 }
@@ -1140,13 +1235,18 @@
   color: var(--muted);
 }
 
+.safir-faq-intro .icon-tile {
+  color: var(--mint-ink);
+  background: var(--mint-tile);
+}
+
 .safir-faq-intro .text-link {
-  color: #664b11;
+  color: var(--mint-ink);
 }
 
 .safir-questions {
-  border: 1px solid var(--border);
-  background: #fffefb;
+  border: 1px solid var(--mint-line);
+  background: #f8fcfa;
   border-radius: 14px;
 }
 
@@ -1162,7 +1262,12 @@
 }
 
 .safir-questions summary::marker {
-  color: #74571a;
+  color: var(--mint-ink);
+}
+
+.safir-questions details[open] {
+  background: var(--mint-surface);
+  border-radius: inherit;
 }
 
 .safir-questions details p {
@@ -1184,9 +1289,9 @@
 }
 
 .safir-footer {
+  background: var(--petrol);
   color: #fffdf5;
   border-block-start: 4px solid var(--yellow);
-  background: #24241f;
 }
 
 .safir-footer-main {
@@ -1197,8 +1302,8 @@
 }
 
 .safir-footer-summary p {
-  color: #ded9cd;
   max-width: 41ch;
+  color: var(--petrol-muted);
   margin-block-start: 11px;
   font-size: 14px;
 }
@@ -1222,8 +1327,8 @@
 }
 
 .safir-footer-bottom {
-  color: #ded9cd;
-  border-block-start: 1px solid #635f54;
+  border-block-start: 1px solid var(--petrol-line);
+  color: var(--petrol-muted);
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
@@ -1296,14 +1401,19 @@
 }
 
 .booking-selection {
-  background: #fffefb;
-  border: 1px solid #e8ddc0;
+  border: 1px solid var(--mint-line);
+  background: var(--mint-surface);
   border-radius: 12px;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 19px;
   padding: 12px;
   display: flex;
+}
+
+.booking-selection .icon-tile {
+  color: var(--mint-ink);
+  background: var(--mint-tile);
 }
 
 .booking-selection > span, .booking-selection-route, .reservation-date {
@@ -1823,6 +1933,12 @@
 
   .safir-header ~ main section[id] {
     scroll-margin-block-start: 193px;
+  }
+}
+
+@media (forced-colors: active) {
+  .quick-switch button[aria-pressed="true"] {
+    border-color: highlight;
   }
 }
 
